@@ -62,6 +62,7 @@ styles["BodyText"].fontSize=11
 styles["BodyText"].leading=16
 page("SANAD | Early student support",True)
 para("<b>An-Najah National University | Computer Engineering</b><br/>Data Mining and Machine Learning | Technical report")
+para("<b>Prepared by</b><br/>Tala Dweikat | 12111966<br/>Dalal Abdullah | 12112260")
 para("<b>Decision at the end of week six</b><br/>An academic adviser must decide which active students to invite for a short, voluntary check-in. The adviser sees a recommendation and a score. Students continue to receive routine support regardless of the output.")
 para("<b>What the model learns</b><br/>For each eligible registration, the target is 1 for a later Fail or Withdrawn outcome and 0 for Pass or Distinction. This outcome is a proxy for possible support needs. The dataset contains no direct measure of who would benefit from a meeting.")
 para("<b>Cost assumption</b><br/>A missed alert costs two units because the opportunity to offer help may be lost. An unnecessary alert costs one unit of adviser time. The resulting objective is FP + 2 × FN. These units express a design assumption. A real department would need to check workload and student preferences.")
@@ -106,7 +107,7 @@ para("<b>Running the project</b><br/>On Windows with Python 3.12, extract the pa
 para("<b>Using the form</b><br/>Choose a sample profile or enter six weekly activity counts, total clicks, distinct resources, prior attempts, credits, submission and the available mark. The chart reflects current values. Editing a field clears the previous recommendation. The low-activity example scores 0.7945 and the active example scores 0.1445.")
 para("<b>Interpretation and safeguards</b><br/>The model score is uncalibrated. The adviser should discuss context, especially access to online resources and missing grades. The model should never determine marks, enrolment or eligibility for services. Compare outcomes across groups and assess capacity before any institutional pilot.")
 para("<b>Limitations</b><br/>One historical UK course limits transferability. User-entered examples may be outside the training distribution. No local validation at An-Najah or assessment of intervention benefit has been conducted. A next study could hold out a later term and compare models with and without marks.")
-para("<b>AI assistance and authorship</b><br/>Codex assisted in data preparation, code generation, training, evaluation, interface design and report drafting. The accompanying contribution statement identifies generated work and leaves student-specific work for each participant to document after personal verification.")
+para("<b>AI assistance and authorship</b><br/>Codex assisted in data preparation, code generation, training, evaluation, interface design and report drafting. The accompanying contribution statement identifies generated work and records verified contributions and assigns interface verification and model evaluation between the two students.")
 def footer(canvas,doc):
     canvas.setFillColor(colors.HexColor("#5724a8"))
     canvas.drawString(72,40,"SANAD   /   STUDENT SUPPORT")
