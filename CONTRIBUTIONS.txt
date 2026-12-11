@@ -1,0 +1,12 @@
+SANAD | Individual contribution statement
+
+AI assistance: Codex prepared the data extract, implementation, training runs, evaluation,
+Arabic interface, initial documentation and technical report. The included Git history
+records those AI-assisted steps. The student selected the early-support topic and
+specified the purple, black and white interface.
+
+Complete before submission for each participating student (maximum two).
+Name and university ID:
+Work personally performed and verified:
+Change tried, prediction before running, observed result and explanation:
+Relevant student commit(s), if applicable:
