@@ -112,4 +112,4 @@ def footer(canvas,doc):
     canvas.setFillColor(colors.HexColor("#5724a8"))
     canvas.drawString(72,40,"SANAD   /   STUDENT SUPPORT")
     canvas.drawRightString(doc.pagesize[0]-72,40,str(doc.page))
-SimpleDocTemplate("Technical_Report.pdf",leftMargin=60,rightMargin=60,topMargin=55,bottomMargin=62).build(story,onFirstPage=footer,onLaterPages=footer)
+SimpleDocTemplate("Experiment_Report.pdf",leftMargin=60,rightMargin=60,topMargin=55,bottomMargin=62).build(story,onFirstPage=footer,onLaterPages=footer)
