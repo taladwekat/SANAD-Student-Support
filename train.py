@@ -79,7 +79,6 @@ for name, (model, grid) in models.items():
                            cv_auc=search.cv_results_["mean_test_score"][i]))
     fitted[name] = search.best_estimator_
     scores = fitted[name].predict_proba(X.iloc[val])[:, 1]
-    # Scanning distinct score levels includes every attainable validation decision.
     candidates = np.r_[np.unique(scores), np.nextafter(1., 2.)]
     def loss(t):
         positive = scores >= t
@@ -90,7 +89,6 @@ winner = min(decisions, key=lambda r: (r["cost"], -r["auc"]))
 champ, threshold = fitted[winner["model"]], winner["threshold"]
 pd.DataFrame(trials).to_csv(OUT/"trials.csv", index=False)
 pd.DataFrame(decisions).to_csv(OUT/"validation.csv", index=False)
-# Verify held-out validation points on identical standardized inputs.
 prep = Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())])
 A = prep.fit_transform(xt)
 B = prep.transform(X.iloc[val])
@@ -100,7 +98,6 @@ lib = ref.predict_proba(B)[:, 1]
 agreement = float(np.mean((mine > .5) == (lib > .5)))
 assert agreement >= .98
 joblib.dump(dict(model=champ, threshold=threshold, names=names), OUT/"model.joblib", compress=3)
-# All choices frozen. Final clean and stress evaluations.
 final = [dict(model=r["model"], **evaluate(fitted[r["model"]], test, r["threshold"])) for r in decisions]
 pd.DataFrame(final).to_csv(OUT/"test.csv", index=False)
 base = X.iloc[test].copy()
